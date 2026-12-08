@@ -1,7 +1,8 @@
 # TRAINS THE MODEL
 
 import pandas as pd
-import time_utils.py
+import torch , torch.nn , torch.optim
+from utils.time_utils import timeToSeconds
 
 from sklearn import train_test_split , LogisticRegression , accuracyscore , joblib
 
@@ -15,12 +16,31 @@ df = pd.read_csv("dec25_2025_games.csv")
 seconds_remaining = timeToSeconds()
 
 
+# convert to tensors
 
 
-# train part
+
+# create DataLoader
 
 
-model = LogisticRegression()
+
+# define the model
+
+
+
+# loss function
+
+
+
+# optimizer
+
+
+
+# training loop
+
+
+
+# save model
 
 
 

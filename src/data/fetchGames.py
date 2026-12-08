@@ -1,18 +1,15 @@
 # fetches the game ids and stuff 
 
-import pandas as pd 
-from nba_api.stats.static import teams
-from nba_api.stats.endpoints import leaguegamefinder , boxscoretraditionalv3 , playergamelog
+import pandas as pd
+from nba_api.stats.endpoints import leaguegamefinder
+from datetime import datetime
 
 
-gameFinder = leaguegamefinder.LeagueGameFinder(date_from_nullable="12/25/2025" , date_to_nullable="12/25/2025")
+gameFinder = leaguegamefinder.LeagueGameFinder(date_from_nullable="10/24/2023" , date_to_nullable=datetime.today().strftime('%m/%d/%Y'))
 games = gameFinder.get_data_frames()[0]
 
-print(games[[games['GAME_ID'] == '0022500010'] , 'TEAM_ABBREVIATION' , 'MATCHUP' , 'GAME_DATE'])
 
-games.to_csv('dec25_2025_games.csv') # saving data as a csv
-
-
+games.to_csv('games.csv')
 # gamelog_tatum = playergamelog.PlayerGameLog(player_id = '1628369', season='2026') 
 # gamelog_tatum_df = gamelog_tatum.get_data_frames()[0]
 # print(gamelog_tatum_df)
